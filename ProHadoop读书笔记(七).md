@@ -22,7 +22,7 @@
 - ReduceDriver: 用于测试Reducer接口
 - MapReduceDriver: 用于测试Mapper和Reducer接口
 
-由于MapReduce现在又两个版本, 因此 *org.apache.hadoop.mrunit* 包对应的是Old API, *org.apache.hadoop.mrunit.mapreduce* 对应的是New API
+由于MapReduce现在有两个版本, 因此 *org.apache.hadoop.mrunit* 包对应的是Old API, *org.apache.hadoop.mrunit.mapreduce* 对应的是New API
 
 可以用PipelineMapReduceDriver来实现MapReduce的链式操作
 
