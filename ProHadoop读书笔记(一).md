@@ -23,7 +23,7 @@ MapReduce模型:
 ![MapReduce模型](attachment/img/1/mapreduce-model.png)
 
 ### Hadoop 1.x 组件
--NameNode: 保存存储在HDFS文件的元数据信息, 比如DataNode包含哪些Block等. NameNode元数据信息保存在内存中. 如果是Hadoop系统启动的话, NameNode从image文件中读取文件的元数据信息, 并合并在启动过程中的变化日志(edit log) . 在Hadoop1.x中, NameNode存在单点故障,但到了YARN中, 做了Replica HA. 
+- NameNode: 保存存储在HDFS文件的元数据信息, 比如DataNode包含哪些Block等. NameNode元数据信息保存在内存中. 如果是Hadoop系统启动的话, NameNode从image文件中读取文件的元数据信息, 并合并在启动过程中的变化日志(edit log) . 在Hadoop1.x中, NameNode存在单点故障,但到了YARN中, 做了Replica HA. 
 
 ![NameNode文件](attachment/img/1/namenode-files.png)
 
@@ -44,6 +44,7 @@ MapReduce模型:
 
 ### Block
 HDFS中, Block是最小的存储单位. 典型值是64M或128M(当然, 此值也可配置. 甚至可依据每个文件进行配置). 如果文件大小小于Block大小, 则Block中剩余的空间并不会被浪费. Block存放在DataNode中,并默认复制3块(防止磁盘崩溃或不可读). 在HDFS系统中, 第一块放入本地机架(Rack)中, 第二块和第三块放在本机框不同机架上
+
 ![HDFS数据复制](attachment/img/1/data-replica.png)
 
 HDFS系统适用于一次写入, 多次读出的情况.
@@ -77,7 +78,7 @@ hadoop中数据删除会将删除文件保存到 /trash 目录中, 并被保留�
 
 - ApplicationMaster: 这是MapReduce-1和YARN主要区别的一个组件. 它和ResourceManger协商分配资源并从NodeManager获取资源来执行任务.
 
-###MapReduce-1和YARn的区别
+###MapReduce-1和YARN的区别
 - MapReduce-1中, JobTracker干了太多的事, 它既要协调资源调用,又要监控任务执行情况,在YARN中, JobTracker被分解为ResourceManager和ApplicationMaster
 - MapReduce-1只能执行MapReduce任务, YARN可执行更加通用的任务.
 
