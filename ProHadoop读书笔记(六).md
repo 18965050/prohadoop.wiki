@@ -56,11 +56,17 @@ SequenceFile提供了两种定位文件位置的方法
 - block compressed – 当数据量达到一定大小后，将停止写入进行整体压缩，整体压缩的方法是把所有的keylength,key,vlength,value 分别合在一起进行整体压缩，块的压缩效率要比记录的压缩效率高
 
 每一个SequenceFile都包含一个“头”（header)。Header包含了以下几部分。
+
 1. SEQ三个魔术字母的byte数组
+
 2. Version number的byte，目前为数字3的byte(?)
+
 3. Key和Value的类名
+
 4. 压缩相关的信息
+
 5. 其他用户定义的元数据
+
 6. 同步标记，sync marker
 
 ![SequenceFile Header](attachment/img/6/sequence-file-header.png)

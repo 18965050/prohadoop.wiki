@@ -12,9 +12,13 @@ Hadoop中还有一些以 *-env.sh结尾的脚本, 用于配置环境变量.不�
 
 ### 配置属性加载顺序
 优先级顺序从高到底为:
+
 1. 从JobConf或Job中设定的配置
+
 2. client node的*-site.xml文件配置
+
 3. slave node的*-site.xml文件配置
+
 4. *-default.xml文件配置
 
 注意: 如果配置项设置
