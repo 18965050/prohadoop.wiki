@@ -57,7 +57,7 @@ HDFS适用于存放大文件的一个例证为: NameNode需要存储Block的元�
 上述步骤三需要注意: 
 - 当第一个DataNode收到数据包(packet)的时候并写入本地磁盘后, 它就开始往第二个DataNode复制发送数据了; 同样, 当第二个DataNode收到数据包并存入本地磁盘后, 就开始往第三个DataNode发送数据了.
 - 每个DataNode都对前一个DataNode发送数据包的ACK消息. 第一个DataNode最终会对Client Node发送ACK消息. Client Node收到ACK消息后, 认为数据在DataNode复制完成, 向NameNode发最终ACK消息
-- 如果有任意一个DataNode数据保存失败,则pipeline关闭. 但数据仍会留在剩余的DataNode中. NameNode会得知数据没有完全复制成功并会重新复制数据导一个新的DataNode中. 
+- 如果有任意一个DataNode数据保存失败,则pipeline关闭. 但数据仍会留在剩余的DataNode中. NameNode会得知数据没有完全复制成功并会重新复制数据到一个新的DataNode中. 
 - 每个block都会计算checksum来保证数据的完整性.checksum会保存在HDFS中的一个单独的隐藏文件中.
 
 ### HDFS 读

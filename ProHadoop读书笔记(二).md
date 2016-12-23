@@ -22,13 +22,13 @@ export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:
 
 下面说明以伪集群(Pseudo)方式安装Hadoop
 - 新建HDFS的namenode和datanode目录
-```
+```bash
 mkdir -p /home/hadoop/data/hdfs/namenode
 mkdir -p /home/hadoop/data/hdfs/datanode
 ```
 
 - 在$HADOOP_HOME/etc/hadoop目录下, 拷贝core-site.xml为core-site.xml.ori, 并修改core-site.xml文件内容:
-```
+```xml
 <configuration>
         <property>
                 <name>fs.defaultFS</name>
@@ -38,7 +38,7 @@ mkdir -p /home/hadoop/data/hdfs/datanode
 ```
 
 - 拷贝hdfs-site.xml为hdfs-site.xml.ori, 并修改hdfs-site.xml文件内容:
-```
+```xml
 <configuration>
         <property>
                 <name>dfs.replication</name>
@@ -57,7 +57,7 @@ mkdir -p /home/hadoop/data/hdfs/datanode
 ``` 
 
 - 拷贝yarn-site.xml为yarn-site.xml.ori, 并修改yarn-site.xml文件内容:
-```
+```xml
 <configuration>
         <property>
                 <name>yarn.resourcemanager.hostname</name>
@@ -72,7 +72,7 @@ mkdir -p /home/hadoop/data/hdfs/datanode
 ```
 
 - 新生成mapred-site.xml文件, 内容:
-```
+```xml
 <configuration>
         <property>
                 <name>mapreduce.framework.name</name>
@@ -82,18 +82,18 @@ mkdir -p /home/hadoop/data/hdfs/datanode
 ```
 
 - 由于伪集群安装slave会通过ssh连接master节点, 因此需要安装ssh. 简单起见, 我们生成一个无秘钥的秘钥对, 并添加到授信库中.
-```
+```bash
 ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ```
 
 - 格式化namenode:
-```
+```bash
 hdfs namenode -format
 ```
 
 - 分别启动hdfs, yarn和mapred:
-```
+```bash
 start-dfs.sh
 start-yarn.sh
 mr-jobhistory-daemon.sh start historyserver
@@ -107,7 +107,7 @@ mr-jobhistory-daemon.sh start historyserver
 - 我们也可以通过浏览器访问 http://localhost:50070/ (namenode), http://localhost:8088/ (ResourceManager), http://localhost:19888/ (mapred) 来确定使用成功
 
 - 停止hdfs, yarn和mapred命令如下:
-```
+```bash
 mr-jobhistory-daemon.sh stop historyserver
 stop-yarn.sh
 stop-dfs.sh
