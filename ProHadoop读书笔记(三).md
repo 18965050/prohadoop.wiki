@@ -60,7 +60,7 @@ Hadoop中还有一些以 *-env.sh结尾的脚本, 用于配置环境变量.不�
 
 ### yarn-site.xml
 - yarn.resourcemanager.hostname: ResourceManager的主机名
-- yarn.resourcemanager.address: ResourceManager的主机名和端口号. 默认值:http://${yarn.resourcemanager.hostname}:8032
+- yarn.resourcemanager.address: ResourceManager的主机名和端口号. 默认值为http://${yarn.resourcemanager.hostname}:8032
 - yarn.nodemanager.local-dirs: NodeManager启动Container生成文件存放的本地路径. 多个以逗号分隔. 
 - yarn.nodemanager.aux-services: NodeManager执行的辅助服务. 多个以逗号分隔. 默认为空.
 - yarn.nodemanager.resource.memory-mb:NodeManger在节点上能获取到的内存大小. 默认为8192
