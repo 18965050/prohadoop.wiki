@@ -78,7 +78,7 @@ hadoop中数据删除会将删除文件保存到 /trash 目录中, 并被保留�
 
 - ApplicationMaster: 这是MapReduce-1和YARN主要区别的一个组件. 它和ResourceManger协商分配资源并从NodeManager获取资源来执行任务.
 
-###MapReduce-1和YARN的区别
+### MapReduce-1和YARN的区别
 - MapReduce-1中, JobTracker干了太多的事, 它既要协调资源调用,又要监控任务执行情况,在YARN中, JobTracker被分解为ResourceManager和ApplicationMaster
 - MapReduce-1只能执行MapReduce任务, YARN可执行更加通用的任务.
 
